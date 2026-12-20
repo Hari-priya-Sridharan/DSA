@@ -14,19 +14,21 @@
  * }
  */
 class Solution {
+    int counter=0;
+    int res = 0;
     public int kthSmallest(TreeNode root, int k) {
-        Deque<TreeNode> stack = new ArrayDeque<>();
-        TreeNode cur=root;
-        
-        while(cur!=null || !stack.isEmpty()){
-            while(cur!=null){
-                stack.push(cur);
-                cur=cur.left;
-            }
-            cur= stack.pop();
-            if(--k==0) return cur.val;
-            cur=cur.right;
+        TreeNode node = root;
+         if(node==null){
+            counter++;
         }
-        return -1; 
+        if(node.left!=null)
+            kthSmallest(node.left,k);
+        counter++;
+        if(counter==k){
+            res = node.val;
+        }
+        if(node.right!=null)
+            kthSmallest(node.right,k);
+        return res;
     }
 }
